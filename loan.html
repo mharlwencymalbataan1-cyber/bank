@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Banking - Loan Application</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@latest/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="loan.css" />
+  </head>
+
+  <body>
+    <div class="whole">
+      <!-- Sidebar -->
+      <div class="nav-section">
+        <div class="Logo">LOGO</div>
+        <a href="dashboard.html">
+          <div class="Dashboard"><i class="bi bi-house"></i> Dashboard</div>
+        </a>
+        <a href="transfer.html">
+          <div class="Transfer">
+            <i class="bi bi-arrow-left-right"></i> Transfer
+          </div>
+        </a>
+        <a href="">
+          <div class="Cards"><i class="bi bi-credit-card"></i> Cards</div>
+        </a>
+        <a href="loan.html" class="active">
+          <div class="Loan"><i class="bi bi-cash"></i> Loan</div>
+        </a>
+        <a href="">
+          <div class="Inbox"><i class="bi bi-envelope"></i> Inbox</div>
+        </a>
+        <a href="">
+          <div class="Settings"><i class="bi bi-gear"></i> Settings</div>
+        </a>
+      </div>
+
+      <!-- Main Page -->
+      <div class="page">
+        <!-- Top Profile Bar -->
+        <div class="profile" id="profile">
+          <a href="#" onclick="openModal3(event)">
+            <i
+              class="bi bi-box-arrow-right"
+              title="Logout"
+              style="font-size: 25px"
+            ></i>
+          </a>
+          <a href="#"
+            ><i
+              class="bi bi-person-circle"
+              title="Profile"
+              style="font-size: 25px"
+            ></i
+          ></a>
+          <a href="#"
+            ><i
+              class="bi bi-bell-fill"
+              title="Notification"
+              style="font-size: 25px"
+            ></i
+          ></a>
+        </div>
+
+        <!-- Loan Application Container -->
+        <div class="loan-application-container">
+          <h1>Loan Application</h1>
+          <p class="intro-text">
+            Please complete all fields below to check your eligibility and apply
+            for a loan.
+          </p>
+
+          <!-- Step 1 -->
+          <div class="loan-step" id="step1">
+            <h2>1. Personal Information</h2>
+            <div class="form-group">
+              <label>Full Name</label>
+              <input
+                type="text"
+                id="fullName"
+                placeholder="e.g. Juan Dela Cruz"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input
+                type="email"
+                id="email"
+                placeholder="e.g. juan@email.com"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Contact Number</label>
+              <input
+                type="number"
+                id="contact"
+                placeholder="e.g. 09123456789"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Monthly Salary (₱)</label>
+              <input
+                type="number"
+                id="salary"
+                placeholder="Enter your monthly salary"
+                min="1000"
+                required
+              />
+            </div>
+            <div class="btn-group">
+              <button class="next-btn" onclick="goToStep(2)">Next</button>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="loan-step hidden" id="step2">
+            <h2>2. Loan Details</h2>
+            <div class="form-group">
+              <label>Loan Type</label>
+              <select id="loanType" required>
+                <option value="">-- Select Type --</option>
+                <option value="personal">Personal Loan</option>
+                <option value="business">Business Loan</option>
+                <option value="education">Education Loan</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Desired Loan Amount (₱)</label>
+              <input
+                type="number"
+                id="loanAmount"
+                placeholder="Enter amount"
+                min="1000"
+                required
+              />
+              <small
+                id="loanLimitMsg"
+                style="color: #0077cc; font-size: 13px"
+              ></small>
+            </div>
+            <div class="form-group">
+              <label>Loan Term (months)</label>
+              <select id="loanTerm" required>
+                <option value="">-- Select Term --</option>
+                <option value="6">6 months</option>
+                <option value="12">12 months</option>
+                <option value="24">24 months</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Upload Valid ID</label>
+              <input type="file" id="validId" accept="image/*,.pdf" required />
+            </div>
+            <div class="btn-group">
+              <button class="prev-btn" onclick="goToStep(1)">Previous</button>
+              <button class="next-btn" onclick="calculateLoan()">Next</button>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="loan-step hidden" id="step3">
+            <h2>3. Loan Summary</h2>
+            <ul class="review-list" id="reviewDetails"></ul>
+            <div class="btn-group">
+              <button class="prev-btn" onclick="goToStep(2)">Back</button>
+              <button class="submit-btn" onclick="submitApplication()">
+                Submit
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Logout Modal -->
+    <div id="logoutModal" class="modal">
+      <div class="modal-content">
+        <h2>Logout</h2>
+        <p>Logout your account?</p>
+        <button class="confirm-btn" onclick="confirmLogout()">Logout</button>
+        <button class="close-btn" onclick="closeModal3()">Close</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

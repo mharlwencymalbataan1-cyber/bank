@@ -1,0 +1,361 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  height: 100vh;
+}
+
+.whole {
+  display: flex;
+  flex-direction: row;
+}
+
+.nav-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 200px;
+  height: 100vh;
+  gap: 30px;
+}
+
+.logo {
+  font-family: "Poppins", sans-serif;
+  width: 70px;
+  display: flex;
+  flex-direction: row;
+  margin-right: 80px;
+  margin-top: 2px;
+}
+
+.logo h3 {
+  position: absolute;
+  margin-top: 20px;
+  margin-left: 57px;
+  color: #0464ff;
+}
+
+.Dashboard,
+.Loan,
+.Verify,
+.activeloan,
+.Card {
+  padding: 10px 20px 10px 20px;
+  width: 190px;
+  border-radius: 10px;
+  transition: all 0.3s;
+}
+
+.Dashboard:hover {
+  background-color: #00226f;
+  color: white;
+}
+.Verify:hover {
+  background-color: #00226f;
+  color: white;
+}
+
+.Card:hover {
+  background-color: #00226f;
+  color: white;
+}
+.Loan:hover {
+  background-color: #00226f;
+  color: white;
+  border-radius: 10px;
+}
+.activeloan:hover {
+  background-color: #00226f;
+  color: white;
+  border-radius: 10px;
+}
+.active {
+  background-color: #00226f;
+  color: white;
+  border-radius: 10px;
+}
+
+a {
+  text-decoration: none;
+  color: #00226f;
+  font-weight: bold;
+}
+
+.page {
+  width: 100%;
+  background-color: #eeeeee;
+}
+
+.profile {
+  display: flex;
+  flex-direction: row-reverse;
+  width: 100%;
+  background-color: white;
+  padding: 20px 50px 20px 20px;
+  margin-bottom: 5px;
+  gap: 20px;
+}
+
+.profile i {
+  padding: 10px;
+  border-radius: 50%;
+  transition: all 0.3s;
+  color: #00226f;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  background-color: rgba(0, 0, 0, 0.3);
+  z-index: 999;
+}
+
+.modal-content {
+  background-color: #f9fafd;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
+  width: 100%;
+  max-width: 300px;
+  text-align: center;
+  animation: popUp 0.3s ease;
+}
+
+.modal-content h2 {
+  color: #00226f;
+  margin-bottom: 15px;
+}
+
+.modal-content p {
+  margin-bottom: 20px;
+}
+
+.modal-content input {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 7px;
+  border: 2px solid black;
+  font-size: 14px;
+  padding: 14px;
+  margin-bottom: 20px;
+}
+
+.modal-content button {
+  width: 100%;
+  max-width: 150px;
+  font-size: 14px;
+  border: none;
+  border-radius: 7px;
+  background-color: #00226f;
+  padding: 10px;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.close-btn {
+  margin-top: 20px;
+  background-color: #aaa;
+}
+
+.close-btn:hover {
+  background-color: #888;
+}
+
+.confirm-btn:hover {
+  background-color: red;
+}
+
+@keyframes popUp {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ===== Loan Container ===== */
+.loan-container {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 15px;
+}
+
+/* ===== Card Style ===== */
+.card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08); /* soft shadow */
+  border: 1px solid #d0e2ff; /* subtle blue border */
+}
+
+/* ===== Card Title ===== */
+.card-title {
+  font-size: 25px;
+  font-weight: 700;
+  color: #0f296b; /* deep blue */
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-title::before {
+  content: "";
+  width: 4px;
+  height: 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #2563eb, #1d4ed8); /* blue accent bar */
+}
+
+/* ===== Payment Rows ===== */
+.payment-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 17px;
+}
+
+.payment-label {
+  color: #64748b; /* gray-blue */
+}
+
+.payment-value {
+  font-weight: 600;
+  color: #0f172a; /* dark text */
+}
+
+/* ===== Status Badge ===== */
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+
+/* unpaid example (you can add paid/overdue variants too) */
+.status-unpaid {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* ===== Button Styles (Blue Theme) ===== */
+.btn {
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.08s ease;
+}
+
+/* Primary blue button */
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  box-shadow: 0 6px 16px rgba(30, 64, 175, 0.45);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 8px rgba(30, 64, 175, 0.35);
+}
+
+/* Wrap for buttons */
+.payment-actions {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ===== Payment Schedule Card ===== */
+.payment-schedule {
+  margin-top: 20px;
+  overflow-y: auto;
+}
+
+/* Table base styles */
+.payment-schedule table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+/* Table head */
+.payment-schedule thead {
+  background: #e3edff; /* light blue header */
+}
+
+.payment-schedule th {
+  text-align: left;
+  padding: 10px 8px;
+  font-weight: 600;
+  color: #1e3a8a; /* deep blue text */
+  border-bottom: 2px solid #bfdbfe; /* slightly darker blue border */
+}
+
+/* Table body */
+.payment-schedule td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #e5e7eb;
+  color: #4b5563;
+}
+
+/* Zebra row effect */
+.payment-schedule tbody tr:nth-child(even) {
+  background: #f9fbff; /* very light blue */
+}
+
+/* Hover effect */
+.payment-schedule tbody tr:hover {
+  background: #e0ecff;
+  transition: background 0.15s ease;
+}
+
+/* Status text colors */
+.payment-schedule td:nth-child(3) {
+  font-weight: 600;
+}
+
+.payment-schedule td:nth-child(3):contains("Paid") {
+  color: #16a34a; /* green for Paid */
+}
+
+.payment-schedule td:nth-child(3):contains("Unpaid") {
+  color: #b91c1c; /* red for Unpaid */
+}
+
+.payment-schedule td:nth-child(3):contains("Upcoming") {
+  color: #f97316; /* orange for Upcoming */
+}
+
+/* Small screens: make it scrollable if needed */
+.payment-schedule {
+  overflow-x: auto;
+}

@@ -1,0 +1,271 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  height: 100vh;
+}
+
+.whole {
+  display: flex;
+  flex-direction: row;
+}
+
+.nav-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 200px;
+  height: 100vh;
+  gap: 30px;
+}
+
+.Logo {
+  padding: 20px;
+  margin: 10px;
+}
+
+.Dashboard,
+.Transfer,
+.Loan,
+.Cards,
+.Inbox,
+.Settings {
+  padding: 10px 20px 10px 20px;
+  width: 150px;
+  border-radius: 10px;
+  transition: all 0.3s;
+}
+
+.Dashboard:hover {
+  background-color: skyblue;
+  color: white;
+}
+
+.Inbox:hover {
+  background-color: skyblue;
+  color: white;
+}
+
+.Loan:hover {
+  background-color: skyblue;
+  color: white;
+}
+
+.Transfer:hover {
+  background-color: skyblue;
+  color: white;
+}
+.Cards:hover {
+  background-color: skyblue;
+  color: white;
+}
+.Settings:hover {
+  background-color: skyblue;
+  color: white;
+}
+
+.active {
+  background-color: skyblue;
+  color: white;
+  border-radius: 10px;
+}
+
+a {
+  text-decoration: none;
+  color: #6eb9f1;
+  font-weight: bold;
+}
+
+.page {
+  width: 100%;
+  background-color: #eeeeee;
+}
+
+.profile {
+  display: flex;
+  flex-direction: row-reverse;
+  width: 100%;
+  background-color: white;
+  padding: 20px 50px 20px 20px;
+  margin-bottom: 5px;
+  gap: 20px;
+}
+
+.profile i {
+  padding: 10px;
+  border-radius: 50%;
+  transition: all 0.3s;
+  color: #0c2b4e;
+}
+
+.profile i:hover {
+  background-color: #6eb9f1;
+  color: white;
+}
+
+/* TRANSFER SECTION */
+
+.transfer-section {
+  background-color: #ffffff;
+  padding: 30px 40px;
+  border-radius: 23px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e6eefb;
+  width: 98%; /* wider width */
+  max-width: 10000px; /* increase max width */
+  margin: 40px auto;
+  box-sizing: border-box;
+}
+
+.transfer-section h2 {
+  margin-bottom: 25px;
+  color: #1a73e8;
+  font-size: 24px; /* slightly bigger heading for wide layout */
+  font-weight: 600;
+  text-align: center;
+}
+
+.transfer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.transfer-form label {
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.transfer-form input {
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+.transfer-form input:focus {
+  border-color: #6eb9f1;
+  box-shadow: 0 0 4px rgba(110, 185, 241, 0.4);
+  outline: none;
+}
+
+.review-btn {
+  background-color: #1a73e8;
+  color: white;
+  padding: 12px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.3s;
+}
+
+.review-btn:hover {
+  background-color: #0b5ed7;
+}
+
+.transfer-form .row {
+  display: flex;
+  gap: 15px;
+}
+
+.input-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Optional: make inputs stretch nicely in wide layout */
+.transfer-form .row .input-group input {
+  width: 100%;
+}
+
+/* MODAL (unchanged from your original style) */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  background-color: rgba(0, 0, 0, 0.3);
+  z-index: 999;
+}
+
+.modal-content {
+  background-color: #f9fafd;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
+  width: 100%;
+  max-width: 300px;
+  text-align: center;
+  animation: popUp 0.3s ease;
+}
+
+.modal-content h2 {
+  color: #00226f;
+  margin-bottom: 15px;
+}
+
+.modal-content p {
+  margin-bottom: 20px;
+}
+
+.modal-content input {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 7px;
+  border: 2px solid black;
+  font-size: 14px;
+  padding: 14px;
+  margin-bottom: 20px;
+}
+
+.modal-content button {
+  width: 100%;
+  max-width: 150px;
+  font-size: 14px;
+  border: none;
+  border-radius: 7px;
+  background-color: #00226f;
+  padding: 10px;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.close-btn {
+  margin-top: 20px;
+  background-color: #aaa;
+}
+
+.close-btn:hover {
+  background-color: #888;
+}
+
+.confirm-btn:hover {
+  background-color: red;
+}
+
+@keyframes popUp {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

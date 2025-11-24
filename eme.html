@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Manage Loan Layout</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: #f5f7fb;
+        padding: 30px;
+      }
+
+      .loan-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        grid-template-rows: auto auto;
+        grid-gap: 20px;
+      }
+
+      /* Card / box style */
+      .card {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 20px 24px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      }
+
+      .card-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 16px;
+        color: #222;
+      }
+
+      /* ========== Section 2: Payment Details ========== */
+
+      .payment-details {
+        grid-column: 1 / 2;
+        grid-row: 1 / 2;
+      }
+
+      .payment-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        font-size: 14px;
+      }
+
+      .payment-label {
+        color: #555;
+      }
+
+      .payment-value {
+        font-weight: 600;
+        color: #111;
+      }
+
+      .status-badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .status-unpaid {
+        background: #ffe9e9;
+        color: #c0392b;
+      }
+
+      .status-paid {
+        background: #e9ffef;
+        color: #27ae60;
+      }
+
+      .status-overdue {
+        background: #fff2e0;
+        color: #e67e22;
+      }
+
+      .autodebit-on {
+        color: #27ae60;
+        font-weight: 600;
+      }
+
+      .autodebit-off {
+        color: #c0392b;
+        font-weight: 600;
+      }
+
+      .payment-actions {
+        margin-top: 16px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        border-radius: 8px;
+        padding: 8px 16px;
+        font-size: 14px;
+        border: none;
+        cursor: pointer;
+        transition: background 0.2s ease, transform 0.1s ease;
+      }
+
+      .btn-primary {
+        background: #2563eb;
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        background: #1d4ed8;
+        transform: translateY(-1px);
+      }
+
+      .btn-secondary {
+        background: #e5e7eb;
+        color: #111827;
+      }
+
+      .btn-secondary:hover {
+        background: #d1d5db;
+        transform: translateY(-1px);
+      }
+
+      /* ========== Section 3: Payment Schedule ========== */
+
+      .payment-schedule {
+        grid-column: 1 / 3; /* full width under first row */
+        grid-row: 2 / 3;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        margin-top: 8px;
+      }
+
+      thead {
+        background: #f3f4f6;
+      }
+
+      th,
+      td {
+        padding: 10px 8px;
+        text-align: left;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      th {
+        font-weight: 600;
+        color: #374151;
+      }
+
+      td {
+        color: #4b5563;
+      }
+
+      .schedule-footer {
+        margin-top: 10px;
+        font-size: 12px;
+        color: #6b7280;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .schedule-link {
+        font-size: 12px;
+        color: #2563eb;
+        text-decoration: none;
+      }
+
+      .schedule-link:hover {
+        text-decoration: underline;
+      }
+
+      /* ========== Section 5: Loan Information ========== */
+
+      .loan-info {
+        grid-column: 2 / 3;
+        grid-row: 1 / 2;
+      }
+
+      .info-item {
+        margin-bottom: 8px;
+        font-size: 14px;
+      }
+
+      .info-label {
+        color: #6b7280;
+      }
+
+      .info-value {
+        font-weight: 600;
+        color: #111827;
+      }
+
+      .info-note {
+        margin-top: 10px;
+        font-size: 12px;
+        color: #9ca3af;
+        line-height: 1.4;
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .loan-container {
+          grid-template-columns: 1fr;
+          grid-template-rows: auto;
+        }
+
+        .loan-info {
+          grid-column: 1 / 2;
+          grid-row: 2 / 3;
+        }
+
+        .payment-schedule {
+          grid-column: 1 / 2;
+          grid-row: 3 / 4;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="loan-container">
+      <!-- Section 2: Payment Details -->
+      <div class="card payment-details">
+        <div class="card-title">Payment Details</div>
+
+        <div class="payment-row">
+          <span class="payment-label">Monthly Payment:</span>
+          <span class="payment-value">₱5,000.00</span>
+        </div>
+
+        <div class="payment-row">
+          <span class="payment-label">Next Due Date:</span>
+          <span class="payment-value">December 15, 2025</span>
+        </div>
+
+        <div class="payment-row">
+          <span class="payment-label">This Month:</span>
+          <!-- Change status-unpaid / status-paid / status-overdue as needed -->
+          <span class="status-badge status-unpaid">Unpaid</span>
+        </div>
+
+        <div class="payment-row">
+          <span class="payment-label">Auto-Debit:</span>
+          <!-- Change autodebit-on / autodebit-off as needed -->
+          <span class="autodebit-on">ON</span>
+        </div>
+
+        <div class="payment-actions">
+          <button class="btn btn-primary">Pay Now</button>
+          <button class="btn btn-secondary">Manage Auto-Debit</button>
+        </div>
+      </div>
+
+      <!-- Section 5: Loan Info & Interest Details -->
+      <div class="card loan-info">
+        <div class="card-title">Loan Information</div>
+
+        <div class="info-item">
+          <span class="info-label">Loan Type: </span>
+          <span class="info-value">Personal Loan</span>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Interest Rate: </span>
+          <span class="info-value">12% per annum (fixed)</span>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Term: </span>
+          <span class="info-value">12 months</span>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Payment Frequency: </span>
+          <span class="info-value">Monthly</span>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Start Date: </span>
+          <span class="info-value">January 10, 2025</span>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Maturity Date: </span>
+          <span class="info-value">January 10, 2026</span>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Late Payment Penalty: </span>
+          <span class="info-value">₱200 + 3% / month on overdue</span>
+        </div>
+
+        <div class="info-note">
+          Interest and penalties shown here are for reference only. Actual
+          computations may vary based on your bank’s policies.
+        </div>
+      </div>
+
+      <!-- Section 3: Amortization / Payment Schedule -->
+      <div class="card payment-schedule">
+        <div class="card-title">Payment Schedule</div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Due Date</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Payment Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>November 15, 2025</td>
+              <td>₱5,000.00</td>
+              <td>Paid</td>
+              <td>November 13, 2025</td>
+            </tr>
+            <tr>
+              <td>December 15, 2025</td>
+              <td>₱5,000.00</td>
+              <td>Unpaid</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>January 15, 2026</td>
+              <td>₱5,000.00</td>
+              <td>Upcoming</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="schedule-footer">
+          <span>Legend: Paid • Unpaid • Overdue • Upcoming</span>
+          <a href="#" class="schedule-link">View full schedule</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
